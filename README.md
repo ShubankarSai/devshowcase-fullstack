@@ -1,99 +1,62 @@
-# DevShowcase — Full Stack Portfolio Platform
+# DevShowcase
 
-DevShowcase is a full-stack web application that allows developers to create, manage, and share their projects through a public portfolio link.
+[Open the portfolio builder](https://devshowcase-fullstack.vercel.app/) · [Spring Boot backend](backend/) · [React frontend](devshowcase-frontend/)
 
----
+DevShowcase lets developers maintain one project collection and share it as a public portfolio or a PDF. Each entry brings together a description, technology stack, source repository and live demo.
 
-## Features
+## Try the workflow
 
-Authentication
-- User registration and login using JWT
-- Secure password handling
+1. Register or sign in and create a project in the dashboard.
+2. Edit the project and open the public portfolio in a separate browser window.
+3. Check the links, download the PDF and return to the dashboard to review views.
 
-Dashboard
-- Add, edit, and delete projects
-- View all personal projects in one place
-- Track project views
+The API runs on Render and may take time to start. The public portfolio URL includes the account email address, so use an address you are comfortable sharing.
 
-Public Portfolio
-- Shareable portfolio link based on user email
-- Displays profile and projects
-- Option to download portfolio as PDF
+## Architecture
 
-Profile Management
-- Update name and password
-- Extendable for additional fields like bio and GitHub
+- **React and Bootstrap** render the dashboard and public portfolio. The [Axios client](devshowcase-frontend/src/services/api.js) attaches a bearer token to outgoing requests when one is available.
+- **Java 21, Spring Boot and Spring Security** handle the REST API and JWT authentication. Signed-in users manage their projects and update their profile or password.
+- **Spring Data JPA and Hibernate** persist records in PostgreSQL. The [application configuration](backend/src/main/resources/application.properties) reads connection settings from the environment.
 
----
+## API examples
 
-## Tech Stack
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/users` | Register |
+| POST | `/api/users/login` | Sign in |
+| GET | `/api/projects/my` | List the signed-in user's projects |
+| PUT | `/api/projects/{id}` | Edit a project |
+| DELETE | `/api/projects/{id}` | Delete a project |
+| GET | `/api/projects/portfolio/{email}` | Read a public portfolio |
 
-Frontend
-- React.js
-- Bootstrap
-- Axios
+## Run locally
 
-Backend
-- Spring Boot
-- Spring Security (JWT)
-- Hibernate / JPA
+Install JDK 21, Node.js with npm and PostgreSQL. Create a dedicated development database named `devshowcase`. Hibernate is configured to update the schema at startup.
 
-Database
-- MySQL
+```sh
+git clone https://github.com/ShubankarSai/devshowcase-fullstack.git
+cd devshowcase-fullstack/backend
+export DATABASE_URL='jdbc:postgresql://localhost:5432/devshowcase'
+export DATABASE_USERNAME='your_local_user'
+export DATABASE_PASSWORD='your_local_password'
+sh mvnw spring-boot:run
+```
 
----
+Replace the placeholders locally. Keep credentials out of Git. The API defaults to port 8080 unless `PORT` is set.
 
-## Project Structure
+In [config.js](devshowcase-frontend/src/config.js), temporarily set `BASE_URL` to `http://localhost:8080` for local testing. The checked-in value points to Render. Leave off `/api` because the Axios client adds it.
 
-devshowcase-fullstack/
-│
-├── backend/                  # Spring Boot backend
-└── devshowcase-frontend/     # React frontend
+From the repository root in another terminal, run
 
----
+```sh
+cd devshowcase-frontend
+npm install
+npm start
+```
 
-## Setup Instructions
+Open [the local frontend](http://localhost:3000). Confirm that requests go to the local API before creating test data.
 
-Backend
-
-cd backend  
-./mvnw spring-boot:run  
-
-Runs on: http://localhost:8080
-
-Frontend
-
-cd devshowcase-frontend  
-npm install  
-npm start  
-
-Runs on: http://localhost:3000
-
----
-
-## API Endpoints (Sample)
-
-POST /api/users → Register  
-POST /api/users/login → Login  
-GET /api/projects/my → Get user projects  
-PUT /api/projects/{id} → Update project  
-DELETE /api/projects/{id} → Delete project  
-GET /api/projects/portfolio/{email} → Public portfolio  
-
----
-
-## Key Highlights
-
-- Full-stack application using React and Spring Boot  
-- JWT-based authentication system  
-- RESTful API design  
-- Real-world CRUD operations  
-- Responsive UI  
-- Portfolio export as PDF  
-
----
-
-## Future Enhancements
+## Future enhancements
 
 - Email authentication and verification for real users  
 - Password reset via email  
@@ -108,15 +71,4 @@ GET /api/projects/portfolio/{email} → Public portfolio
 
 ---
 
-## Author
-
-Shubhankar Sai  
-
-GitHub: https://github.com/ShubankarSai 
-LinkedIn: https://www.linkedin.com/in/shubankarsaik/ 
-
----
-
-## Notes
-
-This project was built as part of a full-stack development practice, focusing on a real-world application that combines backend APIs, authentication, and a responsive frontend.
+[Shubankar Sai K](https://github.com/ShubankarSai) · [LinkedIn](https://www.linkedin.com/in/shubankarsaik/)
